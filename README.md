@@ -10,6 +10,7 @@
 **The conjecture this suggests:** a(n) − ∛(3n) is bounded. This is stronger than the conjecture of the entry. It is a conjecture from data, not a result.
 
 - [problem.md](problem.md): the problem
+- [three-open-problems.pdf](three-open-problems.pdf): the original survey of the three OEIS problems (PDF, second version of 19 December 2026). Problem 3 is this one
 - [solution.md](solution.md): what was tried, and where it is blocked
 - [verification.md](verification.md): the computation, and how it was reproduced
 - [novelty.md](novelty.md): status of the problem
