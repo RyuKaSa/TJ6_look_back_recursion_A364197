@@ -91,7 +91,9 @@ Let D_N(q) = number of n ≤ N in the subtree of q (q included). Two exact ident
 By (V2) and (V1) the left side is (1+o(1)) ā(x)² Σ_{q∈W} D_N(q). Summing over windows (those with x < ηN contribute O(N·f(ηN)), by a ≤ C·f, and the last
 ones little for the same reason), Σ_{n≤N} a(n) = ∫_0^N (N−x)/ā(x)² dx · (1+o(1)) after η, δ → 0. Rescale: φ_N(s) = ā(sN)/N^{1/3} lies between multiples of
 s^{1/3}, and every weak limit has a limit function φ with ∫_0^s φ = ∫_0^s (s−u)/φ(u)² du, so φ' = 1/φ², φ(0) = 0 and φ(s) = (3s)^{1/3}.
-(The limits are strong: the second integrals converge, and their derivatives are monotone in s.) So ā ~ f, and (V1) with Chebyshev gives the claim. ∎
+(Why the limit can be taken inside 1/ā²: the rescaled sums Φ_N(s) = N^{−4/3} Σ_{n≤sN} a(n) are equicontinuous, so they converge uniformly along a
+subsequence, and the window mean is a difference quotient, ā(sN)/N^{1/3} = (Φ_N((1+δ)s) − Φ_N(s))/(δs), so it converges pointwise. Then let δ → 0; the limit Φ is
+differentiable because its second derivative, a limit of the bounded functions 1/φ_N², is bounded away from s = 0.) So ā ~ f, and (V1) with Chebyshev gives the claim. ∎
 
 By Cauchy–Schwarz, (V2) follows if cv(D_N)·cv(a²) → 0 on the windows (cv = standard deviation / mean).
 Measured (`code/fair_sampling.c`, N = 2·10⁸): cv(D) between 8.8 and 10.7, sd(a) ≈ 2.1 for all scales, and the D-weighted mean of a(q−1) differs from the plain
