@@ -112,6 +112,27 @@ h = s·b + d and b_l = b + d_l, for infinitely many b and fixed s > 0, d, d_1, �
 So the simplest self-sustaining counterexample (a high chain fed by a regular low lane) cannot exist. Irregular ones are not excluded: single solutions with
 c > 1 exist, for example 17² + 1 = 2·(1 + 12²).
 
+## Theorem 9 (half-fair neighbours are enough)
+
+Let r = a/f, let s_0 < s_1 < … < s_{a(m)} = m be the chain of m, and let 0 < c ≤ 1. Consider
+(T_c) liminf_K (1/K) Σ_{k≤K} (b_k/f(t_k))² ≥ (1−c)ℓ² + c (terms before records are not all near the lowest level);
+(B_c) if m → ∞ with r(m) → ℓ, then limsup (1/a(m)) Σ_i (a(s_i − 1)/f(s_i))² ≤ (1−c)L² + c (the same for the lowest terms, from above).
+Here c = 0 is no condition and c = 1 is fair sampling. Assume the sequence is well defined.
+1. If (T_c) and (B_c) hold for some **c > 1/2**, the conjecture is true.
+2. If (T_c) alone holds for some **c ≥ 3/4**, the conjecture is true.
+
+*Proof.* As in Theorem 2(b), f(t_K) ≥ (1−o(1)) Σ_{k≤K} (b_k/f(t_k))², so (T_c) gives L ≤ 1/((1−c)ℓ² + c) ≤ 1/c < ∞. By Theorem 2, ℓ ≥ 1/L² > 0.
+(2) With ℓ ≥ 1/L² we get g(L) = (1−c)L^{−3} + cL − 1 ≤ 0. Here g(1) = 0, g is convex and g'(1) = 4c − 3 ≥ 0, strictly convex for c < 1, so L = 1.
+(1) As in Theorem 2(a), (B_c) gives ℓ ≥ 1/((1−c)L² + c). Put d = 1 − c < 1/2. The two bounds read L − 1 ≤ dL(1−ℓ²) and 1 − ℓ ≤ dℓ(L²−1). If L > 1, then
+inserting the second into the first and dividing by L − 1 gives 1 ≤ d²·ℓL(1+ℓ)(1+L). Since d ≤ 1/2, the first bound gives L ≤ 2/(1+ℓ²), so
+ℓL(1+ℓ)(1+L) ≤ 2ℓ(1+ℓ)(3+ℓ²)/(1+ℓ²)² ≤ 4, because 4(1+ℓ²)² − 2ℓ(1+ℓ)(3+ℓ²) = 2(1−ℓ)²(ℓ²+ℓ+2) ≥ 0. So 1 ≤ 4d² < 1, a contradiction. Hence L = 1, and Theorem 3. ∎
+
+So the neighbours may be strongly biased, as long as the bias stays below half of the worst case. If the conjecture is true, all these conditions hold trivially (ℓ = L = 1), so
+this is again an equivalent form, not a proof. The value 1/2 is where the argument stops: with c = 1/2 the linearised bounds allow a constant relative error, fed by neighbours with −1/2 of it, theirs with +1/4, and so on.
+
+Measured analogue for e (`code/weak_fairness.c`, n ≤ 10⁹, blocks of k from 64 to 1024): c = 0.58, 0.61, 0.65, 0.64 at the records and 0.68, 0.62, 0.62, 0.58 at the last occurrences.
+These use the bounded spread of e, not the ratio, so they illustrate the condition and do not verify it.
+
 ## Why this does not reach the conjecture
 
 Let r = a/f. Along the chain of m, r(m) ≈ 1/avg_i r(m_i − 1)², an average over the *left neighbours* of the chain. For small
@@ -124,7 +145,7 @@ The doubling is not the whole story. For the *local mean* ē of e, the reversed 
 dē/d(log k) = −2(ē + 1/2), so ē → −1/2 like k^{−2}, while the spread of e around the mean is only carried along. This matches the data (the spread stays, the mean returns), and
 Theorem 7 is a version of it. (Heuristic apart from Theorem 7.) So the missing step is a single statement: *the left neighbours of a chain are not a strongly biased
 sample*. For the full conjecture it is needed on every chain (or on the chains of almost all records, Theorem 3), for the density version only on average.
-I know no method that proves such a statement for a nested recursion of this kind.
+By Theorem 9, "strongly" means at least half of the worst possible bias. I know no method that proves such a statement for a nested recursion of this kind.
 
 Routes tried:
 * **Size bounds:** give Theorems 2 to 6 and stop there, for the reason above.
@@ -133,12 +154,14 @@ Routes tried:
 * **Exact structure:** runs of equal terms are copied from scale to scale (this keeps k − b_k constant), but only in part: at records
   k − b_k repeats in about 28 % of the cases, and its correlation from one k to the next is about 0.1.
 * **Periodic patterns:** a pattern modulo q along a chain would need a(m_i − 1)² constant modulo q while the values change; none was found.
+* **Independence of chain neighbours, measured** (`code/chain_clt.c`, all n in (N/2, N], N up to 5·10⁸): the change of e along a chain has Gaussian tails, and a standard deviation 1.17 to
+  1.24 times that of independent neighbours. The neighbours look nearly independent, but this is a measurement.
 * **Changed initial data** (`code/initial.c`, 7 kinds): the ratio moves towards 1 every time. The absolute error keeps its early size, so
   any bound for e must depend on the initial data. This is evidence, not proof.
 
 ## Prior work (searched 2026-12-31 and 2027-01-01)
 
-No proof of the conjecture was found. Partial results by others, all found *after* Theorems 1 to 8 were written down here, but published before:
+No proof of the conjecture was found. Partial results by others, all found *after* Theorems 1 to 8 were written down here (Theorem 9 came later), but published before:
 * **Open Math Agents**, `reductions/oeis-a364197.R1.lean` (Qwert-ly, pull request of 2026-12-14, merged 2026-12-29; Lean with Mathlib): the conjecture holds if and only
   if the sequence is well defined and record jumps larger than M are rare (at most M of them below (KM)³, for each K and large M). A record jump at the first k
   is k − b_k, so this is **the same criterion as Theorem 3, form 6**. The priority is theirs. The proof also contains the step "upper bound ⇒ lower bound" (Theorem 2(a) for L = 1)
@@ -150,5 +173,5 @@ No proof of the conjecture was found. Partial results by others, all found *afte
 * **Lean4Human**, issue 2 of the publication on A364197 (2026-12-23): the limit follows from eventual validity and |a(n)² + 1 − a(j)²| ≤ ε a(j)² at each look-back; all look-backs checked to 4·10⁶.
 * OEIS A364197 lists the formula as conjectured. OEIS A339929 (R. Cestnik) reports numerically that the spread of the values of a sibling tends to a constant, as seen here.
 
-Not found elsewhere: Theorems 2 (as two-sided inequalities), 4, 5, 6, 7, Proposition 8, and the measurements. These may still be known; the search was not exhaustive.
+Not found elsewhere: Theorems 2 (as two-sided inequalities), 4, 5, 6, 7, 9, Proposition 8, and the measurements. These may still be known; the search was not exhaustive.
 I read these files' statements and comments, not every proof, and did not recompile them.
