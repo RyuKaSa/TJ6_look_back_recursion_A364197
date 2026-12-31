@@ -156,6 +156,8 @@ Routes tried:
 * **Periodic patterns:** a pattern modulo q along a chain would need a(m_i − 1)² constant modulo q while the values change; none was found.
 * **Independence of chain neighbours, measured** (`code/chain_clt.c`, all n in (N/2, N], N up to 5·10⁸): the change of e along a chain has Gaussian tails, and a standard deviation 1.17 to
   1.24 times that of independent neighbours. The neighbours look nearly independent, but this is a measurement.
+* **Hostile initial data** (`code/adversary.c`): hill climbing on the starting terms made the range of the errors grow by at most 1.71 per doubling of k, below the factor 2 that a counterexample
+  must sustain, and the growth stopped (0.84 to 1.11) once the choice ended. A small search; it does not show that this is impossible.
 * **Changed initial data** (`code/initial.c`, 7 kinds): the ratio moves towards 1 every time. The absolute error keeps its early size, so
   any bound for e must depend on the initial data. This is evidence, not proof.
 
@@ -172,6 +174,8 @@ No proof of the conjecture was found. Partial results by others, all found *afte
   record deficit k − b_k. Both remain open there.
 * **Lean4Human**, issue 2 of the publication on A364197 (2026-12-23): the limit follows from eventual validity and |a(n)² + 1 − a(j)²| ≤ ε a(j)² at each look-back; all look-backs checked to 4·10⁶.
 * OEIS A364197 lists the formula as conjectured. OEIS A339929 (R. Cestnik) reports numerically that the spread of the values of a sibling tends to a constant, as seen here.
+
+* OEIS A364198 lists the first occurrences; its published terms agree with `data/records_1e12.txt`.
 
 Not found elsewhere: Theorems 2 (as two-sided inequalities), 4, 5, 6, 7, 9, Proposition 8, and the measurements. These may still be known; the search was not exhaustive.
 I read these files' statements and comments, not every proof, and did not recompile them.

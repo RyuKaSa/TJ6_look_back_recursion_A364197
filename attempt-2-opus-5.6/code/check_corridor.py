@@ -1,6 +1,6 @@
 """Independent check of propagate.c: start from the data of a SHORT run, recompute the bounds in Python
 (simple, slow, straight from the two rules), and compare them with the true records of a LONG run."""
-import sys
+import sys, bisect
 def load(p):
     L=open(p).read().split('\n'); h=L[0]; N=int(h.split('N=')[1].split()[0]); M=int(h.split('M=')[1].split(';')[0])
     R=[tuple(map(int,l.split())) for l in L[1:] if l]; return N,M,[r[1] for r in R],[r[2] for r in R],[r[3] for r in R]
@@ -22,7 +22,7 @@ while tau[-1]<N2 and len(tau)<=M2:
             z=w+q*q if q==K else min(w+q*q,tau[q+1]-1)
             if z+1>=nt-1: break
             ups.append(z+1)
-        low=next((i for i in range(len(ups)) if ups[i]>=nt-1),len(ups))
+        low=bisect.bisect_left(ups,nt-1)   # ups is increasing
         n2=tau[K]+1+low*low
         if n2<=nt: break
         nt=n2
