@@ -36,6 +36,8 @@ a(n) ≤ K and f(n) ≥ f(t_K) for t_K ≤ n < t_{K+1}, L ≤ 1/ℓ'².
 
 ## Theorem 3 (equivalent forms)
 
+*Form 6 was published earlier by Qwert-ly (Open Math Agents), and form 4 for a sibling sequence; see "Prior work".*
+
 The following are equivalent:
 1. a(n) ~ (3n)^{1/3};
 2. limsup a(n)/(3n)^{1/3} ≤ 1;
@@ -49,7 +51,7 @@ The following are equivalent:
 5 ⇒ 6: clear. 6 ⇒ 2: Σ_{k≤K} b_k² ≥ (1−o(1)) K³/3, so t_K ≥ (1−o(1)) K³/3 by Theorem 1. ∎
 
 Form 6 looks at one term per value k, needs only a one-sided bound, and may fail on a set of density 0.
-It is the weakest sufficient condition found here.
+It is the weakest sufficient condition found here (and not new, see above).
 
 ## Theorem 4 (second order). liminf e(n) ≤ −1/2 ≤ limsup e(n)
 
@@ -134,4 +136,19 @@ Routes tried:
 * **Changed initial data** (`code/initial.c`, 7 kinds): the ratio moves towards 1 every time. The absolute error keeps its early size, so
   any bound for e must depend on the initial data. This is evidence, not proof.
 
-Prior work: OEIS A364197 (read 2026-12-31) lists the asymptotic formula as conjectured and links no proof. A web search found none.
+## Prior work (searched 2026-12-31 and 2027-01-01)
+
+No proof of the conjecture was found. Partial results by others, all found *after* Theorems 1 to 8 were written down here, but published before:
+* **Open Math Agents**, `reductions/oeis-a364197.R1.lean` (Qwert-ly, pull request of 2026-12-14, merged 2026-12-29; Lean with Mathlib): the conjecture holds if and only
+  if the sequence is well defined and record jumps larger than M are rare (at most M of them below (KM)³, for each K and large M). A record jump at the first k
+  is k − b_k, so this is **the same criterion as Theorem 3, form 6**. The priority is theirs. The proof also contains the step "upper bound ⇒ lower bound" (Theorem 2(a) for L = 1)
+  and the fact that a record is never reflected.
+* The same project, `R1.H1.R1`, `R1.H1.R2`, `R1.H2.R1` (PythonProgrammer77, 2026-12-29 and 30): further conditional criteria for well-definedness and for the record jumps.
+  `proofs/oeis-a364198.R2.H1` (Aranduil): every value occurs, with n ≤ a(n)(max² + 1) (compare Theorem 1).
+* The same project for the sibling A340224 (a(a−1)/2 in place of a²; para1lel, thatoneguy006, charlesbreeze): reduced to a(n+1)/a(n) → 1 (compare Theorem 3, form 4) and to a small average
+  record deficit k − b_k. Both remain open there.
+* **Lean4Human**, issue 2 of the publication on A364197 (2026-12-23): the limit follows from eventual validity and |a(n)² + 1 − a(j)²| ≤ ε a(j)² at each look-back; all look-backs checked to 4·10⁶.
+* OEIS A364197 lists the formula as conjectured. OEIS A339929 (R. Cestnik) reports numerically that the spread of the values of a sibling tends to a constant, as seen here.
+
+Not found elsewhere: Theorems 2 (as two-sided inequalities), 4, 5, 6, 7, Proposition 8, and the measurements. These may still be known; the search was not exhaustive.
+I read these files' statements and comments, not every proof, and did not recompile them.
