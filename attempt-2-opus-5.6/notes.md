@@ -6,7 +6,7 @@ and an account of the routes that failed. The predictions were recorded before t
 ## Setting
 
 a(0) = 0, a(n+1) = a(|n − a(n)²|) + 1. The sequence is *well defined* if a(n)² ≤ 2n for all n (then the look-back index
-is at most n). This is not known. **Theorems 1 to 5 assume it**; Theorem 6 proves it for a finite range.
+is at most n). This is not known. **Theorems 1 to 5 assume it**; Theorem 6 proves it for a finite range. Theorem 7 has further, unproved hypotheses.
 
 Notation: f(x) = (3x)^{1/3}, e(n) = a(n) − f(n), ℓ = liminf a/f, L = limsup a/f, t_k = first index with the value k,
 b_k = a(t_k − 1) = the term directly before the first k. For m ≥ 1 the parent is P(m) = |m − 1 − a(m−1)²| ≤ m − 1, so
@@ -77,6 +77,37 @@ a(z) ≤ K + 1 + (z − n₁)/ℓ₀², and z − a(z)² is at least a concave f
 
 `code/check_corridor.py` recomputes the bounds independently in Python and compares them with the true sequence.
 
+## Theorem 7 (conditional: almost all n)
+
+Let D_N(q) = number of n ≤ N in the subtree of q (q included). Two exact identities hold (counting chain nodes, and adding up edge lengths):
+Σ_{1≤q≤N} D_N(q) = Σ_{n≤N} a(n) and Σ_{1≤q≤N} D_N(q)(q − P(q)) = N(N+1)/2, where q − P(q) = 1 + a(q−1)² unless reflected.
+
+**Assume** c·f ≤ a ≤ C·f for large n, with 0 < c ≤ C, and for windows W = [x, (1+δ)x], every fixed δ, η > 0, as N → ∞ uniformly in ηN ≤ x ≤ (1−η)N:
+(V1) the variance of a on W is o(f(x)²);
+(V2) the covariance on W of D_N(q) and a(q−1)² is o(mean of D_N · f(x)²).
+**Then** a(n) = (1+o(1)) (3n)^{1/3} for all n outside a set of density 0.
+
+*Proof.* Let ā(x) be the mean of a on W. The chain of every n beyond W crosses W, so Σ_{q∈W} D_N(q)(1 + a(q−1)²) = |W|·(N−x)·(1 + O(δ/η) + o(1)).
+By (V2) and (V1) the left side is (1+o(1)) ā(x)² Σ_{q∈W} D_N(q). Summing over windows (those with x < ηN contribute O(N·f(ηN)), by a ≤ C·f, and the last
+ones little for the same reason), Σ_{n≤N} a(n) = ∫_0^N (N−x)/ā(x)² dx · (1+o(1)) after η, δ → 0. Rescale: φ_N(s) = ā(sN)/N^{1/3} lies between multiples of
+s^{1/3}, and every weak limit has a limit function φ with ∫_0^s φ = ∫_0^s (s−u)/φ(u)² du, so φ' = 1/φ², φ(0) = 0 and φ(s) = (3s)^{1/3}.
+(The limits are strong: the second integrals converge, and their derivatives are monotone in s.) So ā ~ f, and (V1) with Chebyshev gives the claim. ∎
+
+By Cauchy–Schwarz, (V2) follows if cv(D_N)·cv(a²) → 0 on the windows (cv = standard deviation / mean).
+Measured (`code/fair_sampling.c`, N = 2·10⁸): cv(D) between 8.8 and 10.7, sd(a) ≈ 2.1 for all scales, and the D-weighted mean of a(q−1) differs from the plain
+mean by at most 0.05. That difference is real (about 0.043 with standard error 0.004 in the last window), so the neighbours are *not* a perfectly fair sample, but
+the theorem tolerates any difference of size o(k). None of the hypotheses is proved.
+
+## Proposition 8 (regular lanes are trivial)
+
+Suppose the neighbours of a chain are themselves joined by parent steps that each skip c chain steps, in a regular way: h² + 1 = Σ_{l=1}^{c} (1 + b_l²) with
+h = s·b + d and b_l = b + d_l, for infinitely many b and fixed s > 0, d, d_1, …, d_c. Then c = 1, s = 1, d = d_1 (plain copying, where all ratios agree to leading order).
+
+*Proof.* Compare coefficients in b: s² = c, s·d = Σ d_l, d² + 1 = c + Σ d_l². By Cauchy–Schwarz Σ d_l² ≥ (Σ d_l)²/c = d², so 1 ≥ c. ∎
+
+So the simplest self-sustaining counterexample (a high chain fed by a regular low lane) cannot exist. Irregular ones are not excluded: single solutions with
+c > 1 exist, for example 17² + 1 = 2·(1 + 12²).
+
 ## Why this does not reach the conjecture
 
 Let r = a/f. Along the chain of m, r(m) ≈ 1/avg_i r(m_i − 1)², an average over the *left neighbours* of the chain. For small
@@ -84,8 +115,12 @@ errors this is e(m) ≈ −2·avg(e + 1/2): the error is reversed and **doubled*
 error therefore get worse with n (the corridor of Theorem 6 widens like n^{2/3}).
 A counterexample would need chains whose left neighbours are biased, whose own left neighbours are biased the other way, and so on.
 Nothing seen in the data comes near this, but excluding it needs some independence between a chain and its neighbours.
-Quantitatively: going d levels deep (neighbours of neighbours of …) gives e(m) ≈ (−2)^d · (average of e + 1/2 over the depth-d
-neighbours), so an approach of this kind needs that average to be small compared with 2^{−d}. This is a heuristic, not a theorem.
+
+The doubling is not the whole story. For the *local mean* ē of e, the reversed sign is stabilising: if chains sampled their neighbours fairly, then
+dē/d(log k) = −2(ē + 1/2), so ē → −1/2 like k^{−2}, while the spread of e around the mean is only carried along. This matches the data (the spread stays, the mean returns), and
+Theorem 7 is a version of it. (Heuristic apart from Theorem 7.) So the missing step is a single statement: *the left neighbours of a chain are not a strongly biased
+sample*. For the full conjecture it is needed on every chain (or on the chains of almost all records, Theorem 3), for the density version only on average.
+I know no method that proves such a statement for a nested recursion of this kind.
 
 Routes tried:
 * **Size bounds:** give Theorems 2 to 6 and stop there, for the reason above.
